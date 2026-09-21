@@ -210,6 +210,26 @@ if ERAS:
             "early_cut_avg": round(sum(ecpnl) / len(ecpnl), 2) if ecpnl else None,
         }
 
+# --- comm trades closed since a given date (entry date >= since) --------------
+# Counts closes and the pre-rollover guard's own closes (2026-09-21). Judge the
+# P&L itself with bot/scripts/true_pnl.py, never from these gross numbers.
+if ERAS:
+    try:
+        crow = list(csv.DictReader(open(os.path.join(COMM, "journal", "trades.csv"))))
+    except Exception:
+        crow = []
+    for since in ERAS:
+        n = pr = 0
+        for r in crow:
+            if not (r.get("closed_at") or "").strip():
+                continue
+            if (r.get("timestamp") or "")[:10] < since:
+                continue
+            n += 1
+            if (r.get("close_reason") or "").strip() == "pre_rollover":
+                pr += 1
+        out["comm_since:" + since] = {"n": n, "pre_rollover": pr}
+
 print(json.dumps(out))
 '''
 
@@ -227,7 +247,7 @@ def collect_eras() -> list:
         if not m:
             continue
         probe = get_field(m.group(1), "probe") or ""
-        if probe.startswith("fx_since:"):
+        if probe.startswith(("fx_since:", "comm_since:")):
             raw = probe.split(":", 1)[1].strip()
             try:
                 eras.add(datetime.strptime(raw, "%Y-%m-%d").strftime("%Y-%m-%d"))
