@@ -52,7 +52,7 @@ RULES = [
      "Knowledge/Design Rules"),
     (r"^feedback_", "Knowledge/Operating Rules"),
     (r"^skills?_", "Knowledge/Skills"),
-    (r"^(experiment_|journal_accuracy|investigation_|superseded_)", "Projects/Findings"),
+    (r"^(experiment_|journal_accuracy|investigation_|superseded_|true_pnl)", "Projects/Findings"),
     (r"^(audit_checklist|per_bot_metrics|data_collection|improvement_framework|scheduled_routine)",
      "Knowledge/Frameworks"),
     (r"^weekly_review", "Reviews"),
