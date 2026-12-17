@@ -417,16 +417,37 @@ def brief(findings, counts, changes) -> str:
     return "\n".join(parts)
 
 
-def commit_vault():
-    rc, porcelain = git(VAULT, "status", "--porcelain")
-    if rc != 0 or not porcelain.strip():
-        return "vault clean"
-    git(VAULT, "add", "-A")
-    git(VAULT, "-c", "user.email=shalekabh@gmail.com", "-c", "user.name=Shy", "commit", "-q", "-m",
-        f"Auto-sync memory -> vault + work health ({dt.date.today()})\n\n"
-        f"Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>")
-    rc, out = git(VAULT, "push", "-q", "origin", "HEAD")
-    return "vault committed and pushed" if rc == 0 else f"vault committed; push failed: {out[:120]}"
+def vault_git(*args) -> tuple[int, str]:
+    """git on the vault, keeping stderr: that is where a hook says why it refused."""
+    try:
+        r = subprocess.run(["git", "-C", str(VAULT), *args], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=120)
+        return r.returncode, (r.stdout + r.stderr).strip()
+    except Exception as e:
+        return 1, str(e)
+
+
+def commit_vault() -> tuple[bool, str]:
+    """Commit + push the vault. Returns (ok, message); every step's exit code counts, because a
+    blocked commit leaves nothing to push and the push then 'succeeds'."""
+    rc, out = vault_git("status", "--porcelain")
+    if rc != 0:
+        return False, f"VAULT NOT BACKED UP - git status failed: {out[:800]}"
+    dirty = bool(out)
+    if dirty:
+        rc, out = vault_git("add", "-A")
+        if rc != 0:
+            return False, f"VAULT NOT BACKED UP - git add failed: {out[:800]}"
+        rc, out = vault_git("-c", "user.email=shalekabh@gmail.com", "-c", "user.name=Shy", "commit", "-q", "-m",
+            f"Auto-sync memory -> vault + work health ({dt.date.today()})\n\n"
+            f"Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>")
+        if rc != 0:
+            return False, f"VAULT NOT BACKED UP - commit failed: {out[:800]}"
+    # Push even when clean: an earlier run may have committed and then failed to push.
+    rc, out = vault_git("push", "-q", "origin", "HEAD")
+    if rc != 0:
+        return False, f"VAULT NOT BACKED UP - committed locally, push failed: {out[:800]}"
+    return True, "vault committed and pushed" if dirty else "vault clean, GitHub up to date"
 
 
 def main() -> int:
@@ -450,7 +471,7 @@ def main() -> int:
     changes = check_changes(save=not a.no_save)
     findings.sort(key=lambda f: SEV_ORDER[f.sev])
     counts = write_report(findings, changes, patterns)
-    note = commit_vault() if a.commit else ""
+    ok, note = commit_vault() if a.commit else (True, "")
 
     if a.hook:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
@@ -459,7 +480,8 @@ def main() -> int:
         print(brief(findings, counts, changes))
         if note:
             print(note)
-    return 0
+    # Never fail session start; a failed backup must fail the scheduled run.
+    return 0 if ok or a.hook else 1
 
 
 if __name__ == "__main__":
