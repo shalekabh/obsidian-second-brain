@@ -55,6 +55,13 @@ CLUSTERS = [
   ("Projects/Findings", "Findings — Index", "findings", "project",
    "Investigation write-ups and verdict passes. Conclusions with their evidence, kept separate from "
    "Projects/Experiments so the live registry stays a registry."),
+  ("Projects/Black-Heaven", "Black-Heaven — Index", "black-heaven", "project",
+   "The Black-Heaven fitness app and Post Studio, which makes and posts its content."),
+  ("Projects/Music", "Music — Index", "music", "project", "Media Studio, the jungle catalogue and the album recipes."),
+  ("Projects/Trading Research", "Trading Research — Index", "research", "project",
+   "Strategy, data-source and news research that isn't tied to one bot, plus the trading side tools."),
+  ("Projects/Side Ventures", "Side Ventures — Index", "ventures", "project",
+   "Nightrise, FreeStudio, the Etsy shop and other smaller ventures."),
   ("Dev Logs/Enzo Ferrari 3D Render", "Enzo Ferrari Log — Index", "render", "devlog",
    "Session archive for the Enzo Ferrari 3D render work. Not a trading project."),
 ]

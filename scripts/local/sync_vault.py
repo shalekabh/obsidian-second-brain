@@ -63,7 +63,18 @@ RULES = [
     (r"^(dashboard|infra_|security_|obsidian_|work_health|vault_|sync_|disk_cleanup|machine_)", "Projects/Infrastructure"),
     (r"^(state_current|project_goals)$", "Projects"),
     (r"^(comm_|data_integrity)", "Projects/Netero Comm Bot"),
-    (r"^(fx_|carry_|journal_backup|live_evidence)", "Projects/Meruem FX Bot"),
+    (r"^(fx_|carry_|journal_backup|live_evidence|meruem_)", "Projects/Meruem FX Bot"),
+    # 2026-12-17: the 92 notes that had piled up in the Inbox.
+    (r"^(index_|archive_index$)", "Projects"),
+    (r"^(black_heaven|post_studio|recoil_)", "Projects/Black-Heaven"),
+    (r"^(jungle_|media_studio|suno_|vocals_|music_)", "Projects/Music"),
+    (r"^state_history", "Dev Logs/Meruem FX"),
+    (r"^(copier_|dukascopy_|earnings_|econ_|gold_|instrument_|live_(gold|tick)_|macro_|news_|"
+     r"pre_release_|quant_|scalp_|strategy_|successful_traders|trading_)", "Projects/Trading Research"),
+    (r"^(nightrise_|freestudio|shop_|project_etsy|three_marketing)", "Projects/Side Ventures"),
+    (r"^(disk_|ram_|reference_claude|scheduled_tasks|voice_engine)", "Projects/Infrastructure"),
+    (r"^(ai_mastery|gradient_sprint|artifact_|chained_reference|film_|genkotsu_|higgsfield_|lemo_|"
+     r"reverse_engineer|runway_|skils_|threeui_|web_)", "Knowledge/Skills"),
 ]
 BOT_BY_FOLDER = [("Meruem", "fx"), ("Netero", "comm"), ("Killua", "killua"), ("Crypto Bot", "crypto"),
                  ("NEXEVO", "nexevo"), ("Design Rules", "design"), ("Enzo", "render")]
