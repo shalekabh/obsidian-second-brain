@@ -69,7 +69,7 @@ RULES = [
     (r"^(black_heaven|post_studio|recoil_)", "Projects/Black-Heaven"),
     (r"^(jungle_|media_studio|suno_|vocals_|music_)", "Projects/Music"),
     (r"^state_history", "Dev Logs/Meruem FX"),
-    (r"^(copier_|dukascopy_|earnings_|econ_|gold_|instrument_|live_(gold|tick)_|macro_|news_|"
+    (r"^(copier_|dukascopy_|earnings_|econ_|gold_|instrument_|liquidity_|live_(gold|tick)_|macro_|news_|"
      r"pre_release_|quant_|scalp_|strategy_|successful_traders|trading_)", "Projects/Trading Research"),
     (r"^(nightrise_|freestudio|shop_|project_etsy|three_marketing)", "Projects/Side Ventures"),
     (r"^(disk_|ram_|reference_claude|scheduled_tasks|voice_engine)", "Projects/Infrastructure"),
